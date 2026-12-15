@@ -19,16 +19,13 @@ jobs:
       - name: Generate GitHub Stats Card
         uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
-          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: parhamkebria
           THEME: transparent
-          CARD_PATH: profile/stats.svg
 
       - name: Generate Streak Stats Card
         uses: DenverCoder1/github-readme-streak-stats@v1
-        env:
-          TOKEN: ${{ secrets.STATS_TOKEN }}
         with:
           options: user=parhamkebria&theme=dark&hide_border=false
           path: profile/streak.svg
@@ -36,7 +33,7 @@ jobs:
       - name: Generate 3D Contribution Graph
         uses: yoshi389111/github-profile-3d-contrib@latest
         env:
-          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: parhamkebria
 
       - name: Commit and Push SVGs
